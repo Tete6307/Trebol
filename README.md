@@ -1,0 +1,40 @@
+# Trebol
+
+Proyecto de tienda online y gestión administrativa de pedidos con envío a domicilio.
+
+## Alcance funcional visible en el diseño actual
+
+### Tienda online
+- Catálogo y navegación por categorías.
+- Búsqueda de productos.
+- Carrito de compra y resumen de importes.
+- Recogida de datos de contacto y dirección de envío.
+- Confirmación del pedido.
+
+### Administración
+- Acceso al sistema.
+- Panel resumen.
+- Gestión de pedidos y sus estados.
+- Gestión de productos y control de stock.
+
+## Estructura del proyecto
+
+- `00 - GESTION/`: organización y seguimiento.
+- `01 - DOCUMENTACION/`: documentación general.
+- `02 - DISEÑO/`: referencias de diseño y Figma.
+- `03 - DESARROLLO/`: frontend y backend.
+- `04 - BASE DE DATOS/`: diseño y scripts de base de datos.
+- `05 - INFRAESTRUCTURA/`: configuración de entorno e infraestructura.
+- `06 - PRUEBAS/`: pruebas y validación.
+- `07 - HISTORICO/`: prototipos y material de etapas anteriores.
+- `08 - ENTREGAS ACADEMICAS/`: entregas organizadas por bloque.
+- `09 - RECURSOS/`: recursos auxiliares.
+- `BovedaObsidian/`: documentación viva del proyecto.
+
+## Histórico Click & Collect
+
+El prototipo anterior se conserva en `07 - HISTORICO/Prototipo web antiguo/`, incluyendo su directorio `.git`. Es una referencia histórica y no define el flujo vigente.
+
+## Pendiente de concretar
+
+El diseño visual no determina por sí solo la empresa transportista, las reglas definitivas de cálculo de envío, la pasarela de pago ni el seguimiento externo del paquete. Estos aspectos deben especificarse antes de implementarlos.

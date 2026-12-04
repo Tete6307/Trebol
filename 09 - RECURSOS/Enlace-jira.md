@@ -1,0 +1,1 @@
+https://proyectofinaldamtienda.atlassian.net/?continue=https%3A%2F%2Fproyectofinaldamtienda.atlassian.net%2Fwelcome%2Fsoftware%3FprojectId%3D10000&atlOrigin=eyJpIjoiZDA3ODFmOGY2NDIyNDEzOTk3YTY1ZTlmNmU5ZjlhODQiLCJwIjoiamlyYS1zb2Z0d2FyZSJ9
