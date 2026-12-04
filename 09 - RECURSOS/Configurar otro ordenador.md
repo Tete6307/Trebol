@@ -3,7 +3,7 @@
 Lista para dejar el PC de casa igual que el de clase. Nada de esto guarda claves en el proyecto.
 
 ## 1. Llevar el proyecto
-- En este PC: pedir a Claude **"Actualiza mi repo de 2ºDAM"** para subir la carpeta a GitHub.
+- Repositorio privado del proyecto: https://github.com/Tete6307/Trebol (cuenta Tete6307).
 - En casa: clonar o descargar el repo de 2º DAM y dejar Trebol en `…\02 - PROYECTOS\Trebol`.
 - Jira y Figma están en la nube: solo hay que iniciar sesión.
 
