@@ -1,0 +1,30 @@
+# Obsidian: configuración personal y claves de plugins
+**/.obsidian/workspace*.json
+**/.obsidian/plugins/*/data.json
+**/.trash/
+
+# Secretos y entorno
+.env
+*.env
+*.pem
+*.key
+
+# Java / Maven / Gradle / IntelliJ
+target/
+build/
+out/
+.gradle/
+*.class
+*.log
+.idea/workspace.xml
+.idea/shelf/
+.idea/dataSources*
+
+# Node / React
+node_modules/
+dist/
+
+# Sistema
+Thumbs.db
+desktop.ini
+~$*

@@ -1,0 +1,25 @@
+# Índice
+
+Rutas relativas a la raíz del proyecto. Leer solo lo necesario.
+
+## Bóveda (`BovedaObsidian/Trebol/`)
+| Nota | Contenido |
+|---|---|
+| [[Inicio]] | Portada y navegación |
+| [[Disenio]] | Apunta a Figma |
+| [[Historico]] | Prototipo Click & Collect |
+| [[Proyecto]], [[Requisitos]], [[Arquitectura]], [[Desarrollo]], [[Pruebas]], [[Seguimiento]], [[Entregas academicas]] | Plantillas vacías salvo Entregas académicas (calendario y evaluación) (`01 - Proyecto/`) |
+
+## Proyecto
+| Tema | Ruta |
+|---|---|
+| Visión general | `README.md` |
+| Enlace a Figma | `02 - DISENIO/Figma.md` |
+| Propuesta (objetivo, stack) | `08 - ENTREGAS ACADEMICAS/02 - Definicion del proyecto/2/Propuesta Proyecto Integrado hecho.pdf` |
+| Estudio del entorno (negocio, necesidades, riesgos laborales) | `08 - ENTREGAS ACADEMICAS/01 - Estudio del entorno/1/1.1 Estudio del entorno.pdf` |
+| Presentación del módulo (RA, UTs, evaluación) | `08 - ENTREGAS ACADEMICAS/01 - Estudio del entorno/1/Presentación proyecto integrado.pdf` |
+| Plantillas vacías de la propuesta | `…/2/Propuesta Proyecto Integrado.docx` y `.pdf` (sin rellenar) |
+| Scrum (FashionStore, ajeno a Trebol; `.pdf` y `.pptx` iguales) | `08 - ENTREGAS ACADEMICAS/03 - Scrum y planificacion/3/` |
+| Preparar otro ordenador (casa) | `09 - RECURSOS/Configurar otro ordenador.md` |
+| Prototipo histórico | `07 - HISTORICO/Prototipo web antiguo/index.html` |
+| Código (vacío) | `03 - DESARROLLO/frontend/`, `03 - DESARROLLO/backend/` |
