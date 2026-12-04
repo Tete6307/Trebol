@@ -24,4 +24,4 @@ Acordado con el autor (13/11–04/12/2026), pendiente de su autorización formal
 ## Problemas conocidos
 - El archivo Figma se titula "Trebol · Mockups Click & Collect" pero se describe como envío a domicilio.
 - `README.md` cita `02 - DISEÑO/`; la carpeta real es `02 - DISENIO/`.
-Repo propio: https://github.com/Tete6307/Trebol (privado). Trabajar en otro PC: `09 - RECURSOS/Configurar otro ordenador.md`.
+- Repo propio: https://github.com/Tete6307/Trebol (privado). Trabajar en otro PC: `09 - RECURSOS/Configurar otro ordenador.md`.

@@ -4,7 +4,8 @@ Lista para dejar el PC de casa igual que el de clase. Nada de esto guarda claves
 
 ## 1. Llevar el proyecto
 - Repositorio privado del proyecto: https://github.com/Tete6307/Trebol (cuenta Tete6307).
-- En casa: clonar o descargar el repo de 2º DAM y dejar Trebol en `…\02 - PROYECTOS\Trebol`.
+- En casa: `gh auth login` y después `git clone https://github.com/Tete6307/Trebol.git`.
+- Al terminar en un PC: `git add -A`, `git commit` y `git push`. Al empezar en el otro: `git pull`.
 - Jira y Figma están en la nube: solo hay que iniciar sesión.
 
 ## 2. Programas
