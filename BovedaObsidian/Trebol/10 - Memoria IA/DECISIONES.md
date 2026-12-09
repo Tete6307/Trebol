@@ -13,9 +13,11 @@
 - **Sin login ni autenticación en el Sprint 1** — el profesor confirmó que no es necesario — encargo del autor, 09/12/2026.
 - **Versiones: Java 21 (destino), Spring Boot 4.1.3, PostgreSQL 17 en Docker, Maven Wrapper 3.9.16** — últimas estables disponibles en diciembre de 2026; JDK 21 es el previsto en `09 - RECURSOS/Configurar otro ordenador.md` — sprint-1.
 - **El esquema lo crean los scripts SQL; Hibernate solo valida (`ddl-auto: validate`)** — una única fuente del esquema (SCRUM-19), que PostgreSQL ejecuta al crear el contenedor — sprint-1.
-- **Monorepo (`Tete6307/Trebol`) con backend, BD e infraestructura en las carpetas numeradas** — ya existía el repo único; ver la duda sobre SCRUM-13 en [[PENDIENTE]] — sprint-1.
+- **Un único repositorio GitHub (`Tete6307/Trebol`) para frontend y backend; no habrá repos separados (SCRUM-13)** — decisión definitiva del autor al cerrar el Sprint 1 — 09/12/2026.
 - **Stock por producto, tallas en `producto_talla` sin stock propio** — SCRUM-18 pide el stock como campo del producto — `MODELO_ER.md`.
 - **El total del pedido no se guarda (se calcula); `linea_pedido.precio_unitario` guarda el precio de la compra** — 3FN — `MODELO_ER.md`.
 - **Pruebas de integración con PostgreSQL embebido (zonky) en lugar de Testcontainers** — no requieren Docker y prueban los scripts reales — sprint-1.
 - **Los scripts SQL se copian dentro de una imagen `trebol-db` (basada en `postgres:17-alpine`) en vez de montarse como carpeta** — Docker Desktop no comparte unidades extraíbles (el proyecto está en un USB FAT32) y la carpeta aparecía vacía — prueba de Docker del 09/12.
 - **Nombre de categoría único sin distinguir mayúsculas también en la BD (índice único `uk_categoria_nombre` sobre `LOWER(nombre)`, en lugar de `UNIQUE (nombre)`)** — la API ya aplicaba esa regla y la BD no la garantizaba — revisión previa a la fusión, 09/12.
+- **Ramas: `main` como referencia y una rama por sprint integrada mediante Pull Request (en lugar de `develop`/`feature/*`)** — así se hizo el Sprint 1 (PR #1) — cierre del Sprint 1, 09/12/2026.
+- **SCRUM-16 (React) pasa al Sprint 2; SCRUM-29 y SCRUM-46 (login) quedan en el backlog para una fase posterior** — decisión del autor al cerrar el Sprint 1 — 09/12/2026.
