@@ -17,6 +17,10 @@ Proyecto de tienda online y gestión administrativa de pedidos con envío a domi
 - Gestión de pedidos y sus estados.
 - Gestión de productos y control de stock.
 
+## Sprint 1 (rama `sprint-1`)
+
+Backend Spring Boot con PostgreSQL y Docker: modelo de datos, API de categorías y productos, y pruebas. Instalación, uso y comprobación en [`01 - DOCUMENTACION/MANUAL_PROFESOR.md`](01%20-%20DOCUMENTACION/MANUAL_PROFESOR.md).
+
 ## Estructura del proyecto
 
 - `00 - GESTION/`: organización y seguimiento.
