@@ -8,9 +8,9 @@ Sprint 1 ("Cimientos", Jira, 12/11–09/12/2026) desarrollado en la rama `sprint
 |---|---|
 | Modelo E-R, 9 tablas en 3FN (SCRUM-18) | ✅ `04 - BASE DE DATOS/MODELO_ER.md` |
 | Scripts SQL de esquema y datos de ejemplo (SCRUM-19) | ✅🧪 se ejecutan sin errores (PostgreSQL 14 embebido) |
-| Docker Compose: PostgreSQL 17, backend y pgAdmin (SCRUM-14) | ✅ escrito · ⏳ **sin probar**: el PC de desarrollo no tiene Docker |
-| `.env` y perfiles `dev`/`prod` (SCRUM-23) | ✅ (perfil `prod` sin arrancar) |
-| Backend Spring Boot por capas, conexión y `/health` (SCRUM-15) | ✅🧪 |
+| Docker Compose: PostgreSQL 17, backend y pgAdmin (SCRUM-14) | ✅ escrito y revisado (healthcheck TCP, email de pgAdmin) · ⏳ **sin probar**: el PC de desarrollo no tiene Docker |
+| `.env` y perfiles `dev`/`prod` (SCRUM-23) | ✅🧪 los dos perfiles arrancados · ⏳ `.env` con Docker sin probar |
+| Backend Spring Boot por capas, conexión y `/health` (SCRUM-15) | ✅🧪 (jar y `mvnw.cmd spring-boot:run`) · ⏳ conexión con el contenedor (SCRUM-58) |
 | API de categorías (SCRUM-24) y productos con stock manual, filtros y paginación (SCRUM-25) | ✅🧪 22 pruebas automáticas |
 | Validación y errores JSON (SCRUM-28) | ✅🧪 |
 | Colección de Postman (SCRUM-66) | ✅🧪 21/21 códigos HTTP (los scripts JS no se ejecutaron en Postman) |

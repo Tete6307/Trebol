@@ -15,11 +15,17 @@
 - El Sprint 1 terminaba el 09/12: **cerrarlo lo decide el autor** tras revisarlo con el profesor.
 
 ## Por comprobar (Sprint 1)
-- [ ] `docker compose up -d --build` en un PC con Docker Desktop: contenedores sanos, `/health` OK y datos persistentes tras `docker compose restart` (SCRUM-14). Hasta entonces SCRUM-14 sigue En curso.
+- [ ] Probar Docker en un PC con Docker Desktop siguiendo la lista del apartado 6 de `MANUAL_PROFESOR.md` (contenedores sanos, `/health` OK, 9 tablas, persistencia). Si va bien: SCRUM-14, SCRUM-23 y SCRUM-58 → Finalizado (y SCRUM-15 si no queda nada más).
 - [ ] Ejecutar la colección de Postman en la aplicación Postman (Runner).
-- [ ] Arrancar con el perfil `prod`.
+- [x] Arrancar con el perfil `prod` (09/12, también con `mvnw.cmd spring-boot:run`).
 - [x] Rama `sprint-1` subida (09/12/2026). El remoto usa `https://Tete6307@github.com/...` para que Git use la cuenta Tete6307.
 - [x] Pull Request `sprint-1` → `main` abierto, sin fusionar: https://github.com/Tete6307/Trebol/pull/1 — pendiente de revisión del profesor.
+
+## Consultar con el profesor
+- [ ] ¿Se acepta un único repositorio (SCRUM-13 pedía repos separados backend/frontend y ramas `develop`/`feature/*`)?
+- [ ] ¿SCRUM-16, 29 y 46 pasan al siguiente sprint o al backlog antes de cerrar el Sprint 1?
+- [ ] ¿Basta con la colección de Postman en el repo o hay que entregar capturas o una exportación del Runner?
+- [ ] Envío a domicilio frente a Click & Collect: sin aprobación académica documentada.
 
 ## Decisiones de modelo provisionales
 - [ ] Lista definitiva de estados de pedido (ahora PENDIENTE, EN_PREPARACION, ENVIADO, ENTREGADO, CANCELADO).
