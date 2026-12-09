@@ -1,0 +1,7 @@
+# Finales de línea LF en ficheros que se ejecutan dentro de contenedores Linux
+*.sh       text eol=lf
+mvnw       text eol=lf
+Dockerfile text eol=lf
+*.sql      text eol=lf
+*.yml      text eol=lf
+*.cmd      text eol=crlf
