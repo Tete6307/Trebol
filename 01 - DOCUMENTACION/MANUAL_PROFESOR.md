@@ -17,9 +17,9 @@ El Sprint 1 de Jira (**"Sprint 1 · Cimientos"**) construye la base técnica de 
 |---|---|---|---|
 | SCRUM-18 | Modelo entidad-relación (subtareas 60–62) | Diagrama E-R con cardinalidades, paso a tablas y justificación de 3FN | Finalizado |
 | SCRUM-19 | Scripts SQL de tablas y datos de ejemplo | 2 scripts, probados sobre una base vacía | Finalizado |
-| SCRUM-15 | Backend Java por capas (subtareas 56–59) | Proyecto Spring Boot, conexión a PostgreSQL y `GET /health` | En curso · comprobado con Docker el 09/12 (subtarea 58) |
-| SCRUM-14 | Docker Compose con PostgreSQL | `docker-compose.yml` con PostgreSQL, backend y pgAdmin opcional | En curso · comprobado con Docker el 09/12 |
-| SCRUM-23 | Variables de entorno y perfiles dev/prod | `.env` y perfiles `dev` y `prod` (los dos arrancados) | En curso · comprobado con Docker el 09/12 |
+| SCRUM-15 | Backend Java por capas (subtareas 56–59) | Proyecto Spring Boot, conexión a PostgreSQL y `GET /health` | Finalizado (09/12, también la subtarea 58) |
+| SCRUM-14 | Docker Compose con PostgreSQL | `docker-compose.yml` con PostgreSQL, backend y pgAdmin opcional | Finalizado (09/12) |
+| SCRUM-23 | Variables de entorno y perfiles dev/prod | `.env` y perfiles `dev` y `prod` (los dos arrancados) | Finalizado (09/12) |
 | SCRUM-24 | API REST de categorías (CRUD) | 5 endpoints con validación de nombre único | Finalizado |
 | SCRUM-25 | API REST de productos (subtareas 63–66) | CRUD, filtros, paginación y stock manual (nunca negativo) | Finalizado |
 | SCRUM-28 | Validación y gestión de errores | Errores en JSON con su código HTTP | Finalizado |

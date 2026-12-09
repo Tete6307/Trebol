@@ -15,8 +15,9 @@
 - El Sprint 1 terminaba el 09/12: **cerrarlo lo decide el autor** tras revisarlo con el profesor.
 
 ## Por comprobar (Sprint 1)
-- [x] Probar Docker (09/12): todo OK, ver apartado 9 de `MANUAL_PROFESOR.md`. Falta decidir si SCRUM-14, 23, 58 y 15 pasan a Finalizado.
+- [x] Probar Docker (09/12): todo OK, ver apartado 9 de `MANUAL_PROFESOR.md`. SCRUM-14, 23, 58 y 15 pasados a Finalizado el 09/12, con comentario de cierre.
 - [ ] Ejecutar la colección de Postman en la aplicación Postman (Runner).
+- [ ] Opcional: arrancar el perfil `prod` dentro de Docker y registrar el servidor `db` desde la interfaz de pgAdmin.
 - [x] Arrancar con el perfil `prod` (09/12, también con `mvnw.cmd spring-boot:run`).
 - [x] Rama `sprint-1` subida (09/12/2026). El remoto usa `https://Tete6307@github.com/...` para que Git use la cuenta Tete6307.
 - [x] Pull Request `sprint-1` → `main` abierto, sin fusionar: https://github.com/Tete6307/Trebol/pull/1 — pendiente de revisión del profesor.
