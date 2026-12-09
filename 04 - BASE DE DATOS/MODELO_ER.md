@@ -106,7 +106,7 @@ erDiagram
 
 - **Stock web independiente del ERP**: `producto.stock` es un campo propio y no hay ninguna tabla ni clave relacionada con el software de caja. La restricción `ck_producto_stock` impide que sea negativo.
 - Precios con `NUMERIC(10,2)` y siempre `>= 0`.
-- Nombre de categoría y email de cliente únicos.
+- Nombre de categoría único **sin distinguir mayúsculas** (índice único `uk_categoria_nombre` sobre `LOWER(nombre)`), la misma regla que aplica la API. Email de cliente único.
 
 ## Puntos provisionales
 
@@ -115,3 +115,7 @@ Están pendientes de decisión (ver `PENDIENTE.md` de la bóveda) y no condicion
 - Si hará falta un stock por talla. Ahora el stock es por producto, como indica SCRUM-18.
 - Si habrá cuentas de cliente o compra sin registro. La tabla `cliente` sirve para ambos casos porque no guarda credenciales.
 - Los gastos de envío, el pago y el transportista no se modelan porque no están decididos.
+
+## Regla pendiente para la API de pedidos
+
+`pedido` guarda `cliente_id` y `direccion_envio_id` por separado, y el esquema **no impide** que la dirección pertenezca a otro cliente. Cuando se implemente la API de pedidos, el servicio deberá comprobar que `direccion_envio.cliente_id` coincide con el `cliente_id` del pedido y rechazar el pedido en caso contrario. Opcionalmente, también podrá reforzarse en la base de datos con una clave foránea compuesta `(direccion_envio_id, cliente_id)`. En el Sprint 1 no se modifica el esquema de pedidos.

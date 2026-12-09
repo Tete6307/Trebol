@@ -135,7 +135,7 @@ Está documentado en [`04 - BASE DE DATOS/MODELO_ER.md`](../04%20-%20BASE%20DE%2
 - **usuario_admin**: queda preparado para el futuro login.
 - Restricciones en la base de datos:
   - `stock >= 0`, `precio >= 0` y `cantidad > 0`.
-  - Nombre de categoría y email de cliente únicos.
+  - Nombre de categoría único sin distinguir mayúsculas (índice único sobre `LOWER(nombre)`) y email de cliente único.
   - Solo se admiten estados de pedido válidos.
   - Las claves foráneas usan `RESTRICT` o `CASCADE` según el caso.
 
@@ -150,7 +150,7 @@ Spring Boot crea un *pool* de conexiones (HikariCP) con `DB_URL`, `DB_USER` y `D
 
 ### 4.4. Reglas de negocio
 - **Categorías**:
-  - El nombre es obligatorio y único, sin distinguir mayúsculas ni espacios (409 si se repite).
+  - El nombre es obligatorio y único, sin distinguir mayúsculas ni espacios (409 si se repite). La base de datos aplica la misma regla.
   - No se puede borrar una categoría con productos (409).
 - **Productos**:
   - Nombre, precio, stock y categoría son obligatorios.
@@ -286,7 +286,7 @@ Lista de comprobación, con lo que se debe obtener en cada paso:
 | 5 | Restricción de stock en la BD | Comando del apartado 6.2 | `ERROR: ... viola la restricción «ck_producto_stock»` (o *violates check constraint*) |
 | 6 | API completa | Colección de Postman (6.3) | Todas las peticiones en verde |
 | 7 | Persistencia de datos | Apartado 6.4 | La categoría creada sigue existiendo tras reiniciar |
-| 8 | Pruebas automáticas | Apartado 6.5 | `Tests run: 22, Failures: 0, Errors: 0` |
+| 8 | Pruebas automáticas | Apartado 6.5 | `Tests run: 23, Failures: 0, Errors: 0` |
 
 ### 6.1. Contenedores
 ```powershell
@@ -333,12 +333,12 @@ Requieren un JDK 21 o superior, pero **no Docker**: arrancan un PostgreSQL real 
 cd "03 - DESARROLLO\backend"
 .\mvnw.cmd test
 ```
-Son 22 pruebas en 3 clases:
-- `EsquemaYHealthTest`: las 9 tablas existen, los datos de ejemplo se cargan, `/health` responde OK y la base de datos rechaza stock negativo y estados de pedido no válidos.
+Son 23 pruebas en 3 clases:
+- `EsquemaYHealthTest`: las 9 tablas existen, los datos de ejemplo se cargan, `/health` responde OK y la base de datos rechaza stock negativo, categorías duplicadas aunque cambien las mayúsculas (`ROPA` frente a `Ropa`) y estados de pedido no válidos.
 - `CategoriaApiTest`: CRUD completo, nombre duplicado (409), validaciones (400), 404, JSON mal formado y borrado de una categoría con productos (409).
 - `ProductoApiTest`: CRUD completo, stock manual, stock negativo (400), campos obligatorios, filtros, paginación y orden.
 
-Resultado esperado: `Tests run: 22, Failures: 0, Errors: 0` y `BUILD SUCCESS`.
+Resultado esperado: `Tests run: 23, Failures: 0, Errors: 0` y `BUILD SUCCESS`.
 
 ---
 
@@ -394,7 +394,7 @@ Resultado esperado: `Tests run: 22, Failures: 0, Errors: 0` y `BUILD SUCCESS`.
 | Las entidades coinciden con las tablas | Arranque con `ddl-auto: validate` | ✅ |
 | Spring Boot arranca y conecta (perfil `dev`) | El jar contra PostgreSQL; `/health` → `OK`, `CONECTADA` | ✅ |
 | Perfil `prod` y opción B (`mvnw.cmd spring-boot:run`) | Arranque con `SPRING_PROFILES_ACTIVE=prod` desde una ruta con espacios | ✅ `/health` OK |
-| Endpoints, validaciones y errores | 22 pruebas automáticas | ✅ 22/22 |
+| Endpoints, validaciones y errores | 23 pruebas automáticas | ✅ 23/23 |
 | Colección de Postman | Se lanzaron sus 21 peticiones en orden contra la API en marcha (también contra Docker) | ✅ 21/21 códigos HTTP correctos |
 | **Docker** (09/12, Docker Desktop 4.102, Engine 29.10.1, Compose 5.8.1, WSL 2) | Pasos 1 a 7 del apartado 6: `docker compose config`, `up -d --build`, contenedores *healthy*, scripts ejecutados, 9 tablas, datos de ejemplo, `/health` con `PostgreSQL 17.12`, restricción de stock, persistencia tras `down` + `up` y pgAdmin (`/login` responde) | ✅ |
 
@@ -405,7 +405,7 @@ Resultado esperado: `Tests run: 22, Failures: 0, Errors: 0` y `BUILD SUCCESS`.
 
 ### Pendiente para siguientes sprints
 - Login y roles del administrador (SCRUM-29, SCRUM-46) y frontend React (SCRUM-16).
-- API de clientes, pedidos e imágenes de producto (las tablas ya existen).
+- API de clientes, pedidos e imágenes de producto (las tablas ya existen). La API de pedidos deberá comprobar que la dirección de envío pertenece al cliente del pedido (ver `MODELO_ER.md`).
 - Búsqueda de productos por texto y CORS para el frontend.
 - Decisiones de negocio todavía abiertas:
   - Lista definitiva de estados de pedido.

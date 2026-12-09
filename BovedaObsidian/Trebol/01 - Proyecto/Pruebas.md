@@ -5,7 +5,7 @@ Casos de prueba, resultados e incidencias.
 ## Sprint 1 (09/12/2026)
 | Prueba | Dónde | Resultado |
 |---|---|---|
-| 22 pruebas de integración (esquema, `/health`, categorías, productos, errores) con PostgreSQL embebido | `03 - DESARROLLO/backend/src/test` (`mvnw test`) | ✅ 22/22 |
+| 23 pruebas de integración (esquema, `/health`, unicidad de categoría, categorías, productos, errores) con PostgreSQL embebido | `03 - DESARROLLO/backend/src/test` (`mvnw test`) | ✅ 23/23 |
 | Arranque del jar con el perfil `dev` contra PostgreSQL con los scripts | Manual | ✅ `/health` OK |
 | Colección de Postman (21 peticiones) | `06 - PRUEBAS/postman/` | ✅ 21/21 códigos HTTP (se lanzaron las peticiones; los scripts JS de Postman no se ejecutaron) |
 | Perfil `prod` y `mvnw.cmd spring-boot:run` (ruta con espacios) | Manual | ✅ `/health` OK |
