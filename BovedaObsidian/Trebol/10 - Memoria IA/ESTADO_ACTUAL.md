@@ -1,14 +1,21 @@
 # Estado actual
 
-> Revisado: 2026-11-13. ✅ implementado · 🧪 probado · 🔧 en desarrollo · ⏳ pendiente · 📐 solo diseño.
+> Revisado: 2026-12-09. ✅ implementado · 🧪 probado · 🔧 en desarrollo · ⏳ pendiente · 📐 solo diseño.
 
-Fase de **definición y diseño**. **No hay código de la aplicación**: `03 - DESARROLLO/frontend` y `backend` vacíos; también `00 - GESTION`, `01 - DOCUMENTACION`, `04 - BASE DE DATOS`, `05 - INFRAESTRUCTURA`, `06 - PRUEBAS`, `09 - RECURSOS`.
+Sprint 1 ("Cimientos", Jira, 12/11–09/12/2026) desarrollado en la rama `sprint-1` (sin fusionar con `main`). Hay backend; el frontend sigue vacío. Detalle: `01 - DOCUMENTACION/MANUAL_PROFESOR.md`.
 
 | Elemento | Estado |
 |---|---|
-| Java, PostgreSQL, Docker, React | ⏳ sin código ni configuración |
-| Tienda: catálogo, búsqueda, carrito, envío, confirmación | 📐 Figma |
-| Admin: login, panel, pedidos, productos y stock | 📐 Figma |
-| Prototipo HTML Click & Collect (login, admin, catálogo) | Histórico, estático |
-| Entregas académicas 1 (estudio del entorno) y 2 (propuesta) | Hechas |
-| Notas de `01 - Proyecto/` en la bóveda | Plantillas vacías |
+| Modelo E-R, 9 tablas en 3FN (SCRUM-18) | ✅ `04 - BASE DE DATOS/MODELO_ER.md` |
+| Scripts SQL de esquema y datos de ejemplo (SCRUM-19) | ✅🧪 se ejecutan sin errores (PostgreSQL 14 embebido) |
+| Docker Compose: PostgreSQL 17, backend y pgAdmin (SCRUM-14) | ✅ escrito · ⏳ **sin probar**: el PC de desarrollo no tiene Docker |
+| `.env` y perfiles `dev`/`prod` (SCRUM-23) | ✅ (perfil `prod` sin arrancar) |
+| Backend Spring Boot por capas, conexión y `/health` (SCRUM-15) | ✅🧪 |
+| API de categorías (SCRUM-24) y productos con stock manual, filtros y paginación (SCRUM-25) | ✅🧪 22 pruebas automáticas |
+| Validación y errores JSON (SCRUM-28) | ✅🧪 |
+| Colección de Postman (SCRUM-66) | ✅🧪 21/21 códigos HTTP (los scripts JS no se ejecutaron en Postman) |
+| Entidades JPA de cliente, dirección, pedido, línea y admin | ✅ solo el mapeo, sin API |
+| Login/JWT (SCRUM-29, 46), React (SCRUM-16) | ⏳ fuera del Sprint 1 por decisión del profesor/autor |
+| Tienda y admin en Figma | 📐 |
+| Prototipo HTML Click & Collect | Histórico, estático |
+| Entregas académicas 1 y 2 | Hechas |

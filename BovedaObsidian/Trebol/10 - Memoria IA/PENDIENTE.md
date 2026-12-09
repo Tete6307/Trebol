@@ -6,20 +6,30 @@
 - [ ] Transportista, cálculo de envío y seguimiento del paquete.
 - [ ] ¿Cuentas de cliente o compra sin registro?
 
-## Propuesta de planificación en revisión (sin aplicar en Jira ni en DECISIONES)
-Acordado con el autor (13/11–04/12/2026), pendiente de su autorización formal:
-- Backend: Spring Boot + Spring Web + Spring Data JPA/Hibernate + PostgreSQL. Capas controller/service/repository + paquetes entity, dto, config, exception, security, util. Repository sustituye a DAO.
-- Sprint 1 (ver Jira): solo backend. Prioridad: SCRUM-18 E-R → SCRUM-14 Docker → SCRUM-15 Spring Boot → SCRUM-19 SQL → SCRUM-24/25 API + Postman → documentar arquitectura. Al 04/12 **nada empezado** (solo diseño hecho).
-- Autenticación (SCRUM-46, 29, 47, 67–71) y React (SCRUM-16) fuera del Sprint 1. SCRUM-1/2 al backlog y cerrar Sprint 0.
-- Faltan en Jira: entidad Categoría (subtarea de 24), CORS, filtros/paginación como historia propia, doc de arquitectura, admin inicial, análisis de envíos (manual vs transportista, **sin decidir**), pago y alojamiento.
-- Reformular por DAO→Repository: SCRUM-15, 19, 24, 47, 48, 56, 57, 59, 63, 65 y criterio de 25. Quitar fecha 15/11 de E5.
-- Pendiente de confirmar con el profesor: fecha/contenido de la evaluación de diciembre y **si exige login**.
+## Planificación (estado tras el Sprint 1, 09/12/2026)
+- Aplicado: stack y capas del backend, y Sprint 1 sin login ni React (ver [[DECISIONES]]).
+- Sin aplicar en Jira (no se cambia el alcance sin el autor): pasar SCRUM-1/2 al backlog y cerrar el Sprint 0 (sigue activo); reformular DAO→Repository en SCRUM-15, 19, 24, 47, 48, 56, 57, 59, 63, 65 y el criterio de 25; quitar la fecha 15/11 de E5.
+- Faltan en Jira: CORS, búsqueda por texto, doc de arquitectura, admin inicial, análisis de envíos (manual o transportista, **sin decidir**), pago y alojamiento.
+- SCRUM-16 (React), SCRUM-29 y SCRUM-46 (login) siguen en el Sprint 1 de Jira, pero no se han hecho por decisión del profesor: el autor debe moverlos antes de cerrar el sprint.
+- SCRUM-13 pedía repos separados backend/frontend y ramas `develop`/`feature/*`; existe un único repo con `main` y `sprint-1`. ¿Se acepta así?
+- El Sprint 1 terminaba el 09/12: **cerrarlo lo decide el autor** tras revisarlo con el profesor.
+
+## Por comprobar (Sprint 1)
+- [ ] `docker compose up -d --build` en un PC con Docker Desktop: contenedores sanos, `/health` OK y datos persistentes tras `docker compose restart` (SCRUM-14). Hasta entonces SCRUM-14 sigue En curso.
+- [ ] Ejecutar la colección de Postman en la aplicación Postman (Runner).
+- [ ] Arrancar con el perfil `prod`.
+- [ ] Subir la rama `sprint-1`: desde este PC `git push` falla porque la credencial guardada (Teete7) no tiene acceso al repo privado de Tete6307.
+
+## Decisiones de modelo provisionales
+- [ ] Lista definitiva de estados de pedido (ahora PENDIENTE, EN_PREPARACION, ENVIADO, ENTREGADO, CANCELADO).
+- [ ] ¿Stock por talla? Ahora el stock es por producto.
 
 ## Tareas
-- [ ] Rellenar notas de `01 - Proyecto/` en la bóveda.
-- [ ] Modelo de datos (`04 - BASE DE DATOS/`).
-- [ ] Entorno Docker (`05 - INFRAESTRUCTURA/`).
-- [ ] Iniciar backend Java y frontend React (`03 - DESARROLLO/`).
+- [ ] Rellenar notas de `01 - Proyecto/` en la bóveda (hechas Arquitectura, Desarrollo y Pruebas).
+- [x] Modelo de datos (`04 - BASE DE DATOS/`).
+- [x] Entorno Docker (`05 - INFRAESTRUCTURA/`) — falta probarlo con Docker.
+- [x] Iniciar backend Java (`03 - DESARROLLO/backend`).
+- [ ] Iniciar frontend React (`03 - DESARROLLO/frontend`).
 
 ## Problemas conocidos
 - El archivo Figma se titula "Trebol · Mockups Click & Collect" pero se describe como envío a domicilio.
