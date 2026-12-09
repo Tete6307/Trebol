@@ -11,7 +11,7 @@ Sprint 1 ("Cimientos", Jira, 12/11–09/12/2026) desarrollado en la rama `sprint
 | Docker Compose: PostgreSQL 17, backend y pgAdmin (SCRUM-14) | ✅🧪 probado con Docker Desktop 4.102 el 09/12 (scripts dentro de la imagen `trebol-db`, persistencia OK) |
 | `.env` y perfiles `dev`/`prod` (SCRUM-23) | ✅🧪 los dos perfiles arrancados · `.env` usado por Docker Compose |
 | Backend Spring Boot por capas, conexión y `/health` (SCRUM-15) | ✅🧪 (jar, `mvnw.cmd spring-boot:run` y contenedor Docker) |
-| API de categorías (SCRUM-24) y productos con stock manual, filtros y paginación (SCRUM-25) | ✅🧪 22 pruebas automáticas |
+| API de categorías (SCRUM-24) y productos con stock manual, filtros y paginación (SCRUM-25) | ✅🧪 23 pruebas automáticas |
 | Validación y errores JSON (SCRUM-28) | ✅🧪 |
 | Colección de Postman (SCRUM-66) | ✅🧪 21/21 códigos HTTP (los scripts JS no se ejecutaron en Postman) |
 | Entidades JPA de cliente, dirección, pedido, línea y admin | ✅ solo el mapeo, sin API |

@@ -18,3 +18,4 @@
 - **El total del pedido no se guarda (se calcula); `linea_pedido.precio_unitario` guarda el precio de la compra** — 3FN — `MODELO_ER.md`.
 - **Pruebas de integración con PostgreSQL embebido (zonky) en lugar de Testcontainers** — no requieren Docker y prueban los scripts reales — sprint-1.
 - **Los scripts SQL se copian dentro de una imagen `trebol-db` (basada en `postgres:17-alpine`) en vez de montarse como carpeta** — Docker Desktop no comparte unidades extraíbles (el proyecto está en un USB FAT32) y la carpeta aparecía vacía — prueba de Docker del 09/12.
+- **Nombre de categoría único sin distinguir mayúsculas también en la BD (índice único `uk_categoria_nombre` sobre `LOWER(nombre)`, en lugar de `UNIQUE (nombre)`)** — la API ya aplicaba esa regla y la BD no la garantizaba — revisión previa a la fusión, 09/12.

@@ -38,8 +38,8 @@
 - [x] Entorno Docker (`05 - INFRAESTRUCTURA/`), probado el 09/12.
 - [x] Iniciar backend Java (`03 - DESARROLLO/backend`).
 - [ ] Iniciar frontend React (`03 - DESARROLLO/frontend`).
+- [ ] API de pedidos: comprobar que la dirección de envío pertenece al cliente del pedido (el esquema no lo impide; ver `04 - BASE DE DATOS/MODELO_ER.md`).
 
 ## Problemas conocidos
 - El archivo Figma se titula "Trebol · Mockups Click & Collect" pero se describe como envío a domicilio.
-- `README.md` cita `02 - DISEÑO/`; la carpeta real es `02 - DISENIO/`.
 - Repo propio: https://github.com/Tete6307/Trebol (privado). Trabajar en otro PC: `09 - RECURSOS/Configurar otro ordenador.md`.
