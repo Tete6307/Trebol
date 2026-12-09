@@ -1,0 +1,61 @@
+# Trebol · Entorno Docker (SCRUM-14 / SCRUM-23)
+# Uso (desde esta carpeta):  copy .env.example .env   y después   docker compose up -d --build
+# Las credenciales se leen del fichero .env (no se sube a Git).
+
+name: trebol
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: trebol-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Falta POSTGRES_DB en .env}
+      POSTGRES_USER: ${POSTGRES_USER:?Falta POSTGRES_USER en .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en .env}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      # Datos persistentes: sobreviven a reinicios y a "docker compose down" (sin -v)
+      - trebol_pgdata:/var/lib/postgresql/data
+      # Scripts del modelo: se ejecutan solo la primera vez, con el volumen vacío
+      - "../04 - BASE DE DATOS/scripts:/docker-entrypoint-initdb.d:ro"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: "../03 - DESARROLLO/backend"
+    image: trebol-backend:sprint1
+    container_name: trebol-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
+      DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB}
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+
+  # Opcional: interfaz web para ver la base de datos.
+  # Se arranca solo si se pide:  docker compose --profile pgadmin up -d
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: trebol-pgadmin
+    profiles: ["pgadmin"]
+    depends_on:
+      - db
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@trebol.local}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-}
+    ports:
+      - "${PGADMIN_PORT:-5050}:80"
+
+volumes:
+  trebol_pgdata:
