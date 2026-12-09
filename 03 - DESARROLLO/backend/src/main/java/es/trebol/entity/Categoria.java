@@ -16,7 +16,9 @@ public class Categoria {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "nombre", nullable = false, length = 80, unique = true)
+    // Único sin distinguir mayúsculas: índice uk_categoria_nombre sobre LOWER(nombre) en 01_esquema.sql
+    // (JPA no puede expresar un índice funcional; el esquema lo crean los scripts y Hibernate solo valida).
+    @Column(name = "nombre", nullable = false, length = 80)
     private String nombre;
 
     @Column(name = "descripcion", length = 255)
