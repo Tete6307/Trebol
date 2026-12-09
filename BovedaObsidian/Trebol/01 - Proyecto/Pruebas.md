@@ -2,7 +2,7 @@
 
 Casos de prueba, resultados e incidencias.
 
-## Sprint 1 (09/12/2026)
+## Sprint 1 (09/12/2026, integrado en `main` con el commit `523c7f3`)
 | Prueba | Dónde | Resultado |
 |---|---|---|
 | 23 pruebas de integración (esquema, `/health`, unicidad de categoría, categorías, productos, errores) con PostgreSQL embebido | `03 - DESARROLLO/backend/src/test` (`mvnw test`) | ✅ 23/23 |

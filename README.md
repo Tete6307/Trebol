@@ -17,9 +17,15 @@ Proyecto de tienda online y gestión administrativa de pedidos con envío a domi
 - Gestión de pedidos y sus estados.
 - Gestión de productos y control de stock.
 
-## Sprint 1 (rama `sprint-1`)
+## Estado: Sprint 1 finalizado (09/12/2026)
 
-Backend Spring Boot con PostgreSQL y Docker: modelo de datos, API de categorías y productos, y pruebas. Instalación, uso y comprobación en [`01 - DOCUMENTACION/MANUAL_PROFESOR.md`](01%20-%20DOCUMENTACION/MANUAL_PROFESOR.md).
+El Sprint 1 ("Cimientos") está **cerrado en Jira** y su trabajo está integrado en `main`, la rama de referencia, mediante el [Pull Request #1](https://github.com/Tete6307/Trebol/pull/1) (commit de fusión `523c7f3`).
+
+- **Hecho**: modelo de datos (9 tablas en 3FN), scripts SQL, Docker Compose (PostgreSQL 17, backend y pgAdmin opcional), variables de entorno y perfiles `dev`/`prod`, y backend Spring Boot con `GET /health` y API REST de categorías y productos (stock manual, filtros, paginación y errores en JSON).
+- **Pruebas**: 23 pruebas automáticas, colección de Postman (21 peticiones) y comprobación completa en Docker Desktop. El detalle está en el manual.
+- **Siguiente**: frontend React (SCRUM-16) en el Sprint 2. El login (SCRUM-29, SCRUM-46) queda en el backlog para una fase posterior.
+
+Instalación, uso y comprobación: [`01 - DOCUMENTACION/MANUAL_PROFESOR.md`](01%20-%20DOCUMENTACION/MANUAL_PROFESOR.md). Proyecto en un **único repositorio** (frontend y backend juntos).
 
 ## Estructura del proyecto
 

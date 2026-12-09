@@ -1,7 +1,7 @@
 # Manual para el profesor · Sprint 1 de Trebol
 
-> Proyecto integrado de 2.º DAM · Rama `sprint-1` · [Pull Request #1](https://github.com/Tete6307/Trebol/pull/1) · Diciembre de 2026
-> Este manual explica qué se ha hecho en el Sprint 1, cómo ponerlo en marcha y cómo comprobarlo. Todo lo que aparece aquí corresponde a código y configuración que existen en la rama. El apartado 8 indica qué se ha probado y qué no.
+> Proyecto integrado de 2.º DAM · Rama `main` · **Sprint 1 cerrado el 09/12/2026** · Integrado con el [Pull Request #1](https://github.com/Tete6307/Trebol/pull/1) (commit de fusión `523c7f3`)
+> Este manual explica qué se ha hecho en el Sprint 1, cómo ponerlo en marcha y cómo comprobarlo. Todo lo que aparece aquí corresponde a código y configuración que existen en `main`. El apartado 9 indica qué se ha probado y qué no, y el 10 resume el cierre del sprint.
 
 **Revisión rápida (unos 15 minutos):** apartados 3.3 → 5.1 → 6. Si algo falla, consultar el apartado 7.
 
@@ -23,6 +23,8 @@ El Sprint 1 de Jira (**"Sprint 1 · Cimientos"**) construye la base técnica de 
 | SCRUM-24 | API REST de categorías (CRUD) | 5 endpoints con validación de nombre único | Finalizado |
 | SCRUM-25 | API REST de productos (subtareas 63–66) | CRUD, filtros, paginación y stock manual (nunca negativo) | Finalizado |
 | SCRUM-28 | Validación y gestión de errores | Errores en JSON con su código HTTP | Finalizado |
+| SCRUM-13 | Repositorio GitHub y convención de ramas | Un único repositorio; `main` y una rama por sprint integrada por Pull Request | Finalizado (decisión del 09/12) |
+| SCRUM-17, 20, 21 | Diseño en Figma (mockups y flujo de compra) | Hechas antes del desarrollo | Finalizado |
 
 ### Qué queda fuera de este sprint
 Por indicación del profesor, en este sprint **no hay login ni autenticación** (SCRUM-29 y SCRUM-46). Tampoco hay frontend React (SCRUM-16). No se implementan pedidos, pagos, transportistas ni envíos: esas tablas existen en el modelo, pero todavía no tienen API.
@@ -70,9 +72,8 @@ docker info
 ```powershell
 git clone https://github.com/Tete6307/Trebol.git
 cd Trebol
-git checkout sprint-1
 ```
-Todos los comandos siguientes se ejecutan en **PowerShell** desde la carpeta indicada en cada caso. Las carpetas tienen espacios en el nombre, por eso van entre comillas.
+El clon queda en la rama `main`, que contiene el Sprint 1 completo. Todos los comandos siguientes se ejecutan en **PowerShell** desde la carpeta indicada en cada caso. Las carpetas tienen espacios en el nombre, por eso van entre comillas.
 
 ### 3.3. Variables de entorno (credenciales)
 Las credenciales **no están en el código**. Se toman de un fichero `.env` que no se sube a Git. Se crea a partir de la plantilla:
@@ -404,7 +405,8 @@ Resultado esperado: `Tests run: 23, Failures: 0, Errors: 0` y `BUILD SUCCESS`.
 - **Docker con el perfil `prod`**: el perfil `prod` se probó fuera de Docker; en Docker solo se ha usado `dev` (`SPRING_PROFILES_ACTIVE` del `.env`).
 
 ### Pendiente para siguientes sprints
-- Login y roles del administrador (SCRUM-29, SCRUM-46) y frontend React (SCRUM-16).
+- Frontend React (SCRUM-16): **Sprint 2**, en el mismo repositorio.
+- Login y roles del administrador (SCRUM-29, SCRUM-46): en el backlog, para la fase en que se planifique el login.
 - API de clientes, pedidos e imágenes de producto (las tablas ya existen). La API de pedidos deberá comprobar que la dirección de envío pertenece al cliente del pedido (ver `MODELO_ER.md`).
 - Búsqueda de productos por texto y CORS para el frontend.
 - Decisiones de negocio todavía abiertas:
@@ -412,3 +414,15 @@ Resultado esperado: `Tests run: 23, Failures: 0, Errors: 0` y `BUILD SUCCESS`.
   - Stock por talla.
   - Compra con o sin registro.
   - Gastos de envío, pago y transportista.
+
+---
+
+## 10. Cierre del Sprint 1
+
+- **Jira**: "Sprint 1 · Cimientos" (12/11–09/12/2026) se cerró el 09/12/2026 con sus 12 tareas y todas sus subtareas en Finalizado.
+- **GitHub**: el trabajo se desarrolló en la rama `sprint-1` y se integró en `main` con el [Pull Request #1](https://github.com/Tete6307/Trebol/pull/1). El commit de fusión es `523c7f3`, y su segundo padre es el commit revisado `bbac343`. La rama `sprint-1` se eliminó después de comprobar que estaba integrada por completo.
+- **Decisiones de planificación**:
+  - SCRUM-13: un único repositorio para frontend y backend.
+  - SCRUM-16 (frontend React): al backlog, para el Sprint 2.
+  - SCRUM-29 y SCRUM-46 (login): al backlog, pendientes para una fase posterior. Se conservan sus descripciones y criterios.
+

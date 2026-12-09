@@ -2,7 +2,7 @@
 
 > Revisado: 2026-12-09. ✅ implementado · 🧪 probado · 🔧 en desarrollo · ⏳ pendiente · 📐 solo diseño.
 
-Sprint 1 ("Cimientos", Jira, 12/11–09/12/2026) desarrollado en la rama `sprint-1`, en revisión en el [PR #1](https://github.com/Tete6307/Trebol/pull/1) (sin fusionar con `main`). Hay backend; el frontend sigue vacío. En Jira (09/12) están en Finalizado todas las tareas desarrolladas; quedan SCRUM-13 (pendiente de decisión) y SCRUM-16, 29 y 46 (no desarrolladas). Detalle: `01 - DOCUMENTACION/MANUAL_PROFESOR.md`.
+**Sprint 1 ("Cimientos", 12/11–09/12/2026) cerrado** en Jira el 09/12 e integrado en `main` con el [PR #1](https://github.com/Tete6307/Trebol/pull/1) (commit de fusión `523c7f3`). `main` es la rama de referencia; `sprint-1` se eliminó tras integrarse. Hay backend y el frontend sigue vacío. Resumen del cierre: [[Seguimiento]]. Detalle técnico: `01 - DOCUMENTACION/MANUAL_PROFESOR.md`.
 
 | Elemento | Estado |
 |---|---|
@@ -15,7 +15,8 @@ Sprint 1 ("Cimientos", Jira, 12/11–09/12/2026) desarrollado en la rama `sprint
 | Validación y errores JSON (SCRUM-28) | ✅🧪 |
 | Colección de Postman (SCRUM-66) | ✅🧪 21/21 códigos HTTP (los scripts JS no se ejecutaron en Postman) |
 | Entidades JPA de cliente, dirección, pedido, línea y admin | ✅ solo el mapeo, sin API |
-| Login/JWT (SCRUM-29, 46), React (SCRUM-16) | ⏳ fuera del Sprint 1 por decisión del profesor/autor |
+| React (SCRUM-16) | ⏳ backlog, planificado para el Sprint 2 |
+| Login/JWT (SCRUM-29, 46) | ⏳ backlog, para una fase posterior |
 | Tienda y admin en Figma | 📐 |
 | Prototipo HTML Click & Collect | Histórico, estático |
 | Entregas académicas 1 y 2 | Hechas |

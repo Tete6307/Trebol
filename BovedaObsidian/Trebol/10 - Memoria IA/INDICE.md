@@ -9,7 +9,8 @@ Rutas relativas a la raíz del proyecto. Leer solo lo necesario.
 | [[Disenio]] | Apunta a Figma |
 | [[Historico]] | Prototipo Click & Collect |
 | [[Arquitectura]], [[Desarrollo]], [[Pruebas]] | Estado real del backend, la infraestructura y las pruebas (`01 - Proyecto/`) |
-| [[Proyecto]], [[Requisitos]], [[Seguimiento]], [[Entregas academicas]] | Plantillas vacías salvo Entregas académicas (calendario y evaluación) (`01 - Proyecto/`) |
+| [[Seguimiento]] | Cierre y resultado de cada sprint (`01 - Proyecto/`) |
+| [[Proyecto]], [[Requisitos]], [[Entregas academicas]] | Plantillas vacías salvo Entregas académicas (calendario y evaluación) (`01 - Proyecto/`) |
 
 ## Proyecto
 | Tema | Ruta |

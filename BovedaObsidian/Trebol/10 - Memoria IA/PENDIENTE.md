@@ -6,25 +6,19 @@
 - [ ] Transportista, cálculo de envío y seguimiento del paquete.
 - [ ] ¿Cuentas de cliente o compra sin registro?
 
-## Planificación (estado tras el Sprint 1, 09/12/2026)
-- Aplicado: stack y capas del backend, y Sprint 1 sin login ni React (ver [[DECISIONES]]).
-- Sin aplicar en Jira (no se cambia el alcance sin el autor): pasar SCRUM-1/2 al backlog y cerrar el Sprint 0 (sigue activo); reformular DAO→Repository en SCRUM-15, 19, 24, 47, 48, 56, 57, 59, 63, 65 y el criterio de 25; quitar la fecha 15/11 de E5.
-- Faltan en Jira: CORS, búsqueda por texto, doc de arquitectura, admin inicial, análisis de envíos (manual o transportista, **sin decidir**), pago y alojamiento.
-- SCRUM-16 (React), SCRUM-29 y SCRUM-46 (login) siguen en el Sprint 1 de Jira, pero no se han hecho por decisión del profesor: el autor debe moverlos antes de cerrar el sprint.
-- SCRUM-13 pedía repos separados backend/frontend y ramas `develop`/`feature/*`; existe un único repo con `main` y `sprint-1`. ¿Se acepta así?
-- El Sprint 1 terminaba el 09/12: **cerrarlo lo decide el autor** tras revisarlo con el profesor.
+## Planificación (tras cerrar el Sprint 1, 09/12/2026)
+- Sprint 1 cerrado e integrado en `main` (ver [[Seguimiento]]).
+- [ ] Crear y planificar el Sprint 2 con SCRUM-16 (React) desde el backlog.
+- [ ] Planificar la fase de login: SCRUM-29 y SCRUM-46, en el backlog.
+- [ ] "SCRUM Sprint 0" sigue **activo** en Jira con SCRUM-1 y SCRUM-2 (Por hacer). Hay además un sprint vacío "SCRUM Sprint 1" en estado futuro. Decidir si se cierra o se borra y a dónde van esas dos tareas.
+- [ ] Opcional en Jira: reformular DAO→Repository en SCRUM-47, 48 y otras aún abiertas; quitar la fecha 15/11 de E5.
+- [ ] Faltan en Jira: CORS, búsqueda por texto, doc de arquitectura, admin inicial, análisis de envíos (manual o transportista, **sin decidir**), pago y alojamiento.
 
-## Por comprobar (Sprint 1)
-- [x] Probar Docker (09/12): todo OK, ver apartado 9 de `MANUAL_PROFESOR.md`. SCRUM-14, 23, 58 y 15 pasados a Finalizado el 09/12, con comentario de cierre.
+## Comprobaciones opcionales (Sprint 1, no son criterios de Jira)
 - [ ] Ejecutar la colección de Postman en la aplicación Postman (Runner).
-- [ ] Opcional: arrancar el perfil `prod` dentro de Docker y registrar el servidor `db` desde la interfaz de pgAdmin.
-- [x] Arrancar con el perfil `prod` (09/12, también con `mvnw.cmd spring-boot:run`).
-- [x] Rama `sprint-1` subida (09/12/2026). El remoto usa `https://Tete6307@github.com/...` para que Git use la cuenta Tete6307.
-- [x] Pull Request `sprint-1` → `main` abierto, sin fusionar: https://github.com/Tete6307/Trebol/pull/1 — pendiente de revisión del profesor.
+- [ ] Arrancar el perfil `prod` dentro de Docker y registrar el servidor `db` desde la interfaz de pgAdmin.
 
 ## Consultar con el profesor
-- [ ] ¿Se acepta un único repositorio (SCRUM-13 pedía repos separados backend/frontend y ramas `develop`/`feature/*`)?
-- [ ] ¿SCRUM-16, 29 y 46 pasan al siguiente sprint o al backlog antes de cerrar el Sprint 1?
 - [ ] ¿Basta con la colección de Postman en el repo o hay que entregar capturas o una exportación del Runner?
 - [ ] Envío a domicilio frente a Click & Collect: sin aprobación académica documentada.
 
