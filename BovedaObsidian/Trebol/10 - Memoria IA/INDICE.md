@@ -8,7 +8,8 @@ Rutas relativas a la raíz del proyecto. Leer solo lo necesario.
 | [[Inicio]] | Portada y navegación |
 | [[Disenio]] | Apunta a Figma |
 | [[Historico]] | Prototipo Click & Collect |
-| [[Proyecto]], [[Requisitos]], [[Arquitectura]], [[Desarrollo]], [[Pruebas]], [[Seguimiento]], [[Entregas academicas]] | Plantillas vacías salvo Entregas académicas (calendario y evaluación) (`01 - Proyecto/`) |
+| [[Arquitectura]], [[Desarrollo]], [[Pruebas]] | Estado real del backend, la infraestructura y las pruebas (`01 - Proyecto/`) |
+| [[Proyecto]], [[Requisitos]], [[Seguimiento]], [[Entregas academicas]] | Plantillas vacías salvo Entregas académicas (calendario y evaluación) (`01 - Proyecto/`) |
 
 ## Proyecto
 | Tema | Ruta |
@@ -22,4 +23,10 @@ Rutas relativas a la raíz del proyecto. Leer solo lo necesario.
 | Scrum (FashionStore, ajeno a Trebol; `.pdf` y `.pptx` iguales) | `08 - ENTREGAS ACADEMICAS/03 - Scrum y planificacion/3/` |
 | Preparar otro ordenador (casa) | `09 - RECURSOS/Configurar otro ordenador.md` |
 | Prototipo histórico | `07 - HISTORICO/Prototipo web antiguo/index.html` |
-| Código (vacío) | `03 - DESARROLLO/frontend/`, `03 - DESARROLLO/backend/` |
+| Manual para el profesor (Sprint 1: instalación, uso y comprobación) | `01 - DOCUMENTACION/MANUAL_PROFESOR.md` |
+| Modelo E-R y normalización | `04 - BASE DE DATOS/MODELO_ER.md` |
+| Scripts SQL | `04 - BASE DE DATOS/scripts/` |
+| Docker Compose y `.env.example` | `05 - INFRAESTRUCTURA/` |
+| Backend Spring Boot | `03 - DESARROLLO/backend/` |
+| Colección de Postman | `06 - PRUEBAS/postman/` |
+| Frontend (vacío) | `03 - DESARROLLO/frontend/` |

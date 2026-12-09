@@ -1,0 +1,13 @@
+# Perfil de producción: la URL de la base de datos es obligatoria (sin valor por defecto)
+# y el log es más discreto.
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+  jpa:
+    show-sql: false
+
+logging:
+  level:
+    root: WARN
+    es.trebol: INFO

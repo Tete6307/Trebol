@@ -1,0 +1,4 @@
+# Perfil de pruebas: la conexion la registra PostgresTestBase con el PostgreSQL embebido.
+logging:
+  level:
+    es.trebol: INFO
