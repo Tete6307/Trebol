@@ -21,10 +21,12 @@ services:
       # Scripts del modelo: se ejecutan solo la primera vez, con el volumen vacío
       - "../04 - BASE DE DATOS/scripts:/docker-entrypoint-initdb.d:ro"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      # -h 127.0.0.1: comprueba el puerto TCP, que solo se abre cuando han terminado los scripts iniciales
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
-      retries: 10
+      retries: 12
+      start_period: 20s
 
   backend:
     build:
@@ -52,8 +54,8 @@ services:
     depends_on:
       - db
     environment:
-      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@trebol.local}
-      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-}
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@trebol.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-cambia_esta_contrasena}
     ports:
       - "${PGADMIN_PORT:-5050}:80"
 
