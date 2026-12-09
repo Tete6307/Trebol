@@ -17,9 +17,9 @@ El Sprint 1 de Jira (**"Sprint 1 · Cimientos"**) construye la base técnica de 
 |---|---|---|---|
 | SCRUM-18 | Modelo entidad-relación (subtareas 60–62) | Diagrama E-R con cardinalidades, paso a tablas y justificación de 3FN | Finalizado |
 | SCRUM-19 | Scripts SQL de tablas y datos de ejemplo | 2 scripts, probados sobre una base vacía | Finalizado |
-| SCRUM-15 | Backend Java por capas (subtareas 56–59) | Proyecto Spring Boot, conexión a PostgreSQL y `GET /health` | En curso: falta conectar con el contenedor Docker (subtarea 58) |
-| SCRUM-14 | Docker Compose con PostgreSQL | `docker-compose.yml` con PostgreSQL, backend y pgAdmin opcional | En curso: falta la prueba con Docker |
-| SCRUM-23 | Variables de entorno y perfiles dev/prod | `.env` y perfiles `dev` y `prod` (los dos arrancados) | En curso: falta usar el `.env` con Docker |
+| SCRUM-15 | Backend Java por capas (subtareas 56–59) | Proyecto Spring Boot, conexión a PostgreSQL y `GET /health` | En curso · comprobado con Docker el 09/12 (subtarea 58) |
+| SCRUM-14 | Docker Compose con PostgreSQL | `docker-compose.yml` con PostgreSQL, backend y pgAdmin opcional | En curso · comprobado con Docker el 09/12 |
+| SCRUM-23 | Variables de entorno y perfiles dev/prod | `.env` y perfiles `dev` y `prod` (los dos arrancados) | En curso · comprobado con Docker el 09/12 |
 | SCRUM-24 | API REST de categorías (CRUD) | 5 endpoints con validación de nombre único | Finalizado |
 | SCRUM-25 | API REST de productos (subtareas 63–66) | CRUD, filtros, paginación y stock manual (nunca negativo) | Finalizado |
 | SCRUM-28 | Validación y gestión de errores | Errores en JSON con su código HTTP | Finalizado |
@@ -38,7 +38,7 @@ Por indicación del profesor, en este sprint **no hay login ni autenticación** 
 | Hibernate | 7.4 | ORM (relaciona las tablas con las clases Java) |
 | PostgreSQL | 17 (imagen Docker `postgres:17-alpine`) | Base de datos |
 | Maven | 3.9.16, mediante *Maven Wrapper* (`mvnw` / `mvnw.cmd`) | Compilación y dependencias (no hace falta instalarlo) |
-| Docker Desktop / Docker Compose | Versión actual para Windows 11 (con WSL 2) | Contenedores de base de datos y backend |
+| Docker Desktop / Docker Compose | Probado con Docker Desktop 4.102 (Engine 29.10, Compose 5.8) en Windows 11 con WSL 2 | Contenedores de base de datos y backend |
 | pgAdmin 4 | Imagen `dpage/pgadmin4` (opcional) | Ver la base de datos desde el navegador |
 | Postman | Cualquier versión reciente | Probar la API (colección incluida) |
 | JUnit 6 + Spring Test + `embedded-postgres` 2.2.3 | — | Pruebas automáticas con un PostgreSQL real embebido |
@@ -145,7 +145,8 @@ Las 9 tablas tienen su entidad JPA. Las de clientes y pedidos todavía no tienen
 Spring Boot crea un *pool* de conexiones (HikariCP) con `DB_URL`, `DB_USER` y `DB_PASSWORD`. En Docker:
 - El backend se conecta al servicio `db` (`jdbc:postgresql://db:5432/trebol`).
 - No arranca hasta que PostgreSQL responde por TCP (*healthcheck* con `pg_isready`).
-- El esquema lo crean los scripts de `04 - BASE DE DATOS/scripts`, que PostgreSQL ejecuta automáticamente **solo la primera vez**, cuando el volumen de datos está vacío.
+- El esquema lo crean los scripts de `04 - BASE DE DATOS/scripts`. Compose construye una imagen `trebol-db` (basada en `postgres:17-alpine`) con los scripts copiados dentro, y PostgreSQL los ejecuta automáticamente **solo la primera vez**, cuando el volumen de datos está vacío.
+- Se copian al construir la imagen, y no con una carpeta compartida, porque Docker Desktop no puede compartir carpetas de unidades extraíbles (USB): así funciona esté donde esté el proyecto.
 
 ### 4.4. Reglas de negocio
 - **Categorías**:
@@ -230,7 +231,7 @@ Con Docker Desktop abierto y el `.env` creado (apartado 3.3), desde la carpeta `
 
 | Acción | Comando |
 |---|---|
-| **Iniciar** (construye el backend y levanta todo) | `docker compose up -d --build` |
+| **Iniciar** (construye las imágenes y levanta todo) | `docker compose up -d --build` |
 | **Ver el estado** | `docker compose ps` |
 | **Ver los logs** de todo / del backend / de la BD | `docker compose logs` · `docker compose logs -f backend` · `docker compose logs db` |
 | **Detener** (conserva los datos) | `docker compose stop` |
@@ -243,7 +244,7 @@ Con `logs -f` el log se sigue en directo; se sale con `Ctrl + C` sin parar el co
 
 Qué ocurre al iniciar:
 1. **La primera vez tarda varios minutos**: Docker descarga las imágenes de PostgreSQL, Maven y Java, y compila el backend dentro del contenedor.
-2. Se crea `trebol-db` (PostgreSQL 17). Como el volumen está vacío, ejecuta `01_esquema.sql` y `02_datos_ejemplo.sql`.
+2. Se crea `trebol-db` (PostgreSQL 17). Como el volumen está vacío, ejecuta `01_esquema.sql` y `02_datos_ejemplo.sql` (en el log: `running /docker-entrypoint-initdb.d/01_esquema.sql`).
 3. Cuando PostgreSQL está listo (*healthy*), arranca `trebol-backend` en el puerto 8080.
 
 `docker compose ps` debe mostrar algo como:
@@ -351,8 +352,10 @@ Resultado esperado: `Tests run: 22, Failures: 0, Errors: 0` y `BUILD SUCCESS`.
 | `no configuration file provided: not found` | El comando no se lanza desde `05 - INFRAESTRUCTURA` | `cd "05 - INFRAESTRUCTURA"` o añadir `-f "05 - INFRAESTRUCTURA\docker-compose.yml"` |
 | `Bind for 0.0.0.0:5432 failed: port is already allocated` (o 8080, 5050) | Otro programa (por ejemplo, un PostgreSQL instalado en Windows) usa ese puerto | Cambiar `DB_PORT` (p. ej. `5433`), `BACKEND_PORT` o `PGADMIN_PORT` en `.env` y repetir `docker compose up -d`. Con la opción B, ajustar también `$env:DB_URL` |
 | El backend se reinicia una y otra vez; en `docker compose logs backend` aparece `password authentication failed` | Se cambió la contraseña del `.env` después del primer arranque: el volumen conserva la contraseña antigua | `docker compose down -v` y `docker compose up -d --build` (borra los datos de prueba) |
-| No aparecen tablas o faltan los datos de ejemplo | El volumen ya existía y los scripts solo se ejecutan con el volumen vacío | `docker compose down -v` y volver a iniciar |
-| El backend termina con `Schema-validation: missing table` | Igual que el caso anterior: la BD no tiene el esquema | `docker compose down -v` y volver a iniciar |
+| No aparecen tablas o faltan los datos de ejemplo | El volumen ya existía y los scripts solo se ejecutan con el volumen vacío | `docker compose down -v` y `docker compose up -d --build` |
+| Se ha modificado un script SQL y no se nota | Los scripts van dentro de la imagen `trebol-db` y solo se ejecutan con el volumen vacío | `docker compose down -v` y `docker compose up -d --build` |
+| El backend termina con `Schema-validation: missing table` | La BD no tiene el esquema (ver la fila anterior) | `docker compose down -v` y `docker compose up -d --build` |
+| `docker` no se reconoce, o `docker-credential-desktop: executable file not found` | La consola se abrió antes de instalar Docker Desktop y no tiene su PATH | Cerrar y abrir una consola nueva |
 | La primera construcción tarda mucho o falla descargando dependencias | Descarga de imágenes y dependencias de Maven (necesita Internet) | Esperar; si falla por la red, repetir `docker compose up -d --build` |
 | `/health` no responde justo después de iniciar | El backend aún está arrancando | Esperar a `Started TrebolApplication` en `docker compose logs -f backend` |
 | pgAdmin no arranca y su log dice que el email no es válido | Email con dominio reservado (p. ej. `.local`) | Usar un email normal en `PGADMIN_EMAIL`, como el de la plantilla |
@@ -387,23 +390,18 @@ Resultado esperado: `Tests run: 22, Failures: 0, Errors: 0` y `BUILD SUCCESS`.
 | Comprobación | Cómo se ha hecho | Resultado |
 |---|---|---|
 | El proyecto compila | `mvnw package` (destino Java 21) | ✅ |
-| Los scripts SQL se ejecutan sobre una base vacía | PostgreSQL 14 embebido (pruebas y arranque manual) | ✅ sin errores |
+| Los scripts SQL se ejecutan sobre una base vacía | PostgreSQL 14 embebido (pruebas y arranque manual) y PostgreSQL 17 en Docker | ✅ sin errores |
 | Las entidades coinciden con las tablas | Arranque con `ddl-auto: validate` | ✅ |
 | Spring Boot arranca y conecta (perfil `dev`) | El jar contra PostgreSQL; `/health` → `OK`, `CONECTADA` | ✅ |
 | Perfil `prod` y opción B (`mvnw.cmd spring-boot:run`) | Arranque con `SPRING_PROFILES_ACTIVE=prod` desde una ruta con espacios | ✅ `/health` OK |
 | Endpoints, validaciones y errores | 22 pruebas automáticas | ✅ 22/22 |
-| Colección de Postman | Se lanzaron sus 21 peticiones en orden contra la API en marcha | ✅ 21/21 códigos HTTP correctos |
+| Colección de Postman | Se lanzaron sus 21 peticiones en orden contra la API en marcha (también contra Docker) | ✅ 21/21 códigos HTTP correctos |
+| **Docker** (09/12, Docker Desktop 4.102, Engine 29.10.1, Compose 5.8.1, WSL 2) | Pasos 1 a 7 del apartado 6: `docker compose config`, `up -d --build`, contenedores *healthy*, scripts ejecutados, 9 tablas, datos de ejemplo, `/health` con `PostgreSQL 17.12`, restricción de stock, persistencia tras `down` + `up` y pgAdmin (`/login` responde) | ✅ |
 
 ### Sin probar todavía
-- **Todo lo relacionado con Docker** (apartado 5.1 y pasos 1, 2, 3, 5 y 7 del apartado 6): el equipo de desarrollo no tenía Docker. Falta comprobar:
-  - La construcción de la imagen del backend.
-  - El arranque con `docker compose up`.
-  - La ejecución de los scripts en PostgreSQL **17** (las pruebas usaron PostgreSQL 14; el SQL es estándar y compatible).
-  - La persistencia del volumen.
-  - pgAdmin.
-
-  Hasta que se compruebe en un equipo con Docker Desktop, SCRUM-14, SCRUM-23 y la subtarea SCRUM-58 siguen **En curso** en Jira.
 - **Postman**: la colección se comprobó lanzando sus peticiones y validando los códigos HTTP, pero los tests JavaScript no se han ejecutado en la propia aplicación Postman.
+- **pgAdmin**: arranca y muestra su página de acceso, pero no se ha probado a registrar el servidor `db` desde su interfaz.
+- **Docker con el perfil `prod`**: el perfil `prod` se probó fuera de Docker; en Docker solo se ha usado `dev` (`SPRING_PROFILES_ACTIVE` del `.env`).
 
 ### Pendiente para siguientes sprints
 - Login y roles del administrador (SCRUM-29, SCRUM-46) y frontend React (SCRUM-16).
