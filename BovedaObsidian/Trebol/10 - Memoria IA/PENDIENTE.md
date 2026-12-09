@@ -15,7 +15,7 @@
 - El Sprint 1 terminaba el 09/12: **cerrarlo lo decide el autor** tras revisarlo con el profesor.
 
 ## Por comprobar (Sprint 1)
-- [ ] Probar Docker en un PC con Docker Desktop siguiendo la lista del apartado 6 de `MANUAL_PROFESOR.md` (contenedores sanos, `/health` OK, 9 tablas, persistencia). Si va bien: SCRUM-14, SCRUM-23 y SCRUM-58 → Finalizado (y SCRUM-15 si no queda nada más).
+- [x] Probar Docker (09/12): todo OK, ver apartado 9 de `MANUAL_PROFESOR.md`. Falta decidir si SCRUM-14, 23, 58 y 15 pasan a Finalizado.
 - [ ] Ejecutar la colección de Postman en la aplicación Postman (Runner).
 - [x] Arrancar con el perfil `prod` (09/12, también con `mvnw.cmd spring-boot:run`).
 - [x] Rama `sprint-1` subida (09/12/2026). El remoto usa `https://Tete6307@github.com/...` para que Git use la cuenta Tete6307.
@@ -34,7 +34,7 @@
 ## Tareas
 - [ ] Rellenar notas de `01 - Proyecto/` en la bóveda (hechas Arquitectura, Desarrollo y Pruebas).
 - [x] Modelo de datos (`04 - BASE DE DATOS/`).
-- [x] Entorno Docker (`05 - INFRAESTRUCTURA/`) — falta probarlo con Docker.
+- [x] Entorno Docker (`05 - INFRAESTRUCTURA/`), probado el 09/12.
 - [x] Iniciar backend Java (`03 - DESARROLLO/backend`).
 - [ ] Iniciar frontend React (`03 - DESARROLLO/frontend`).
 

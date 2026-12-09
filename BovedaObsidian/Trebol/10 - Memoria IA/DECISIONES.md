@@ -17,3 +17,4 @@
 - **Stock por producto, tallas en `producto_talla` sin stock propio** — SCRUM-18 pide el stock como campo del producto — `MODELO_ER.md`.
 - **El total del pedido no se guarda (se calcula); `linea_pedido.precio_unitario` guarda el precio de la compra** — 3FN — `MODELO_ER.md`.
 - **Pruebas de integración con PostgreSQL embebido (zonky) en lugar de Testcontainers** — no requieren Docker y prueban los scripts reales — sprint-1.
+- **Los scripts SQL se copian dentro de una imagen `trebol-db` (basada en `postgres:17-alpine`) en vez de montarse como carpeta** — Docker Desktop no comparte unidades extraíbles (el proyecto está en un USB FAT32) y la carpeta aparecía vacía — prueba de Docker del 09/12.
