@@ -60,6 +60,17 @@ class EsquemaYHealthTest extends PostgresTestBase {
     }
 
     @Test
+    void laBaseDeDatosRechazaCategoriaDuplicadaIgnorandoMayusculas() {
+        // "Ropa" ya existe en los datos de ejemplo
+        assertThatThrownBy(() -> ejecutar("INSERT INTO categoria (nombre) VALUES ('ROPA')"))
+                .isInstanceOf(SQLException.class)
+                .hasMessageContaining("uk_categoria_nombre");
+        assertThatThrownBy(() -> ejecutar("INSERT INTO categoria (nombre) VALUES ('ropa')"))
+                .isInstanceOf(SQLException.class)
+                .hasMessageContaining("uk_categoria_nombre");
+    }
+
+    @Test
     void laBaseDeDatosRechazaEstadoDePedidoDesconocido() {
         assertThatThrownBy(() -> ejecutar(
                 "INSERT INTO cliente (nombre, email) VALUES ('Prueba', 'estado@test.local');"

@@ -13,9 +13,12 @@
 CREATE TABLE categoria (
     id           BIGSERIAL     PRIMARY KEY,
     nombre       VARCHAR(80)   NOT NULL,
-    descripcion  VARCHAR(255),
-    CONSTRAINT uk_categoria_nombre UNIQUE (nombre)
+    descripcion  VARCHAR(255)
 );
+
+-- Nombre único sin distinguir mayúsculas ("Ropa" = "ROPA"), la misma regla que aplica la API.
+-- Sustituye a un UNIQUE (nombre), que sí distinguía mayúsculas.
+CREATE UNIQUE INDEX uk_categoria_nombre ON categoria (LOWER(nombre));
 
 -- El stock es propio de la tienda web: no tiene relación con el ERP de la caja.
 CREATE TABLE producto (
