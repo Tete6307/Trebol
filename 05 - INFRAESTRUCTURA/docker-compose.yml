@@ -1,0 +1,70 @@
+# Trebol · Entorno Docker (SCRUM-14 / SCRUM-23)
+# Uso (desde esta carpeta):  copy .env.example .env   y después   docker compose up -d --build
+# Las credenciales se leen del fichero .env (no se sube a Git).
+
+name: trebol
+
+services:
+  db:
+    # Imagen postgres:17-alpine con los scripts del modelo copiados dentro.
+    # Se copian al construir (y no con una carpeta compartida) para que funcione aunque el
+    # proyecto esté en una unidad que Docker Desktop no puede compartir (p. ej. un USB).
+    build:
+      context: "../04 - BASE DE DATOS/scripts"
+      dockerfile_inline: |
+        FROM postgres:17-alpine
+        COPY *.sql /docker-entrypoint-initdb.d/
+    image: trebol-db:sprint1
+    container_name: trebol-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Falta POSTGRES_DB en .env}
+      POSTGRES_USER: ${POSTGRES_USER:?Falta POSTGRES_USER en .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en .env}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      # Datos persistentes: sobreviven a reinicios y a "docker compose down" (sin -v)
+      # Los scripts de la imagen solo se ejecutan la primera vez, con el volumen vacío.
+      - trebol_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # -h 127.0.0.1: comprueba el puerto TCP, que solo se abre cuando han terminado los scripts iniciales
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  backend:
+    build:
+      context: "../03 - DESARROLLO/backend"
+    image: trebol-backend:sprint1
+    container_name: trebol-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
+      DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB}
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+
+  # Opcional: interfaz web para ver la base de datos.
+  # Se arranca solo si se pide:  docker compose --profile pgadmin up -d
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: trebol-pgadmin
+    profiles: ["pgadmin"]
+    depends_on:
+      - db
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@trebol.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-cambia_esta_contrasena}
+    ports:
+      - "${PGADMIN_PORT:-5050}:80"
+
+volumes:
+  trebol_pgdata:

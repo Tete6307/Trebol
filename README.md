@@ -17,15 +17,18 @@ Proyecto de tienda online y gestión administrativa de pedidos con envío a domi
 - Gestión de pedidos y sus estados.
 - Gestión de productos y control de stock.
 
+## Sprint 1 (rama `sprint-1`)
+
+Backend Spring Boot con PostgreSQL y Docker: modelo de datos, API de categorías y productos, y pruebas. Instalación, uso y comprobación en [`01 - DOCUMENTACION/MANUAL_PROFESOR.md`](01%20-%20DOCUMENTACION/MANUAL_PROFESOR.md).
+
 ## Estructura del proyecto
 
-- `00 - GESTION/`: organización y seguimiento.
 - `01 - DOCUMENTACION/`: documentación general.
-- `02 - DISEÑO/`: referencias de diseño y Figma.
-- `03 - DESARROLLO/`: frontend y backend.
-- `04 - BASE DE DATOS/`: diseño y scripts de base de datos.
-- `05 - INFRAESTRUCTURA/`: configuración de entorno e infraestructura.
-- `06 - PRUEBAS/`: pruebas y validación.
+- `02 - DISENIO/`: referencias de diseño y enlace a Figma.
+- `03 - DESARROLLO/backend/`: backend Spring Boot (el frontend aún no existe).
+- `04 - BASE DE DATOS/`: modelo E-R (`MODELO_ER.md`) y scripts SQL (`scripts/`).
+- `05 - INFRAESTRUCTURA/`: Docker Compose y plantilla de variables de entorno (`.env.example`).
+- `06 - PRUEBAS/postman/`: colección de Postman (las pruebas automáticas están en `03 - DESARROLLO/backend/src/test/`).
 - `07 - HISTORICO/`: prototipos y material de etapas anteriores.
 - `08 - ENTREGAS ACADEMICAS/`: entregas organizadas por bloque.
 - `09 - RECURSOS/`: recursos auxiliares.
@@ -33,7 +36,7 @@ Proyecto de tienda online y gestión administrativa de pedidos con envío a domi
 
 ## Histórico Click & Collect
 
-El prototipo anterior se conserva en `07 - HISTORICO/Prototipo web antiguo/`, incluyendo su directorio `.git`. Es una referencia histórica y no define el flujo vigente.
+El prototipo anterior se conserva en `07 - HISTORICO/Prototipo web antiguo/index.html`. Es una referencia histórica y no define el flujo vigente.
 
 ## Pendiente de concretar
 
