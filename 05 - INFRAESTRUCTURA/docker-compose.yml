@@ -6,7 +6,15 @@ name: trebol
 
 services:
   db:
-    image: postgres:17-alpine
+    # Imagen postgres:17-alpine con los scripts del modelo copiados dentro.
+    # Se copian al construir (y no con una carpeta compartida) para que funcione aunque el
+    # proyecto esté en una unidad que Docker Desktop no puede compartir (p. ej. un USB).
+    build:
+      context: "../04 - BASE DE DATOS/scripts"
+      dockerfile_inline: |
+        FROM postgres:17-alpine
+        COPY *.sql /docker-entrypoint-initdb.d/
+    image: trebol-db:sprint1
     container_name: trebol-db
     restart: unless-stopped
     environment:
@@ -17,9 +25,8 @@ services:
       - "${DB_PORT:-5432}:5432"
     volumes:
       # Datos persistentes: sobreviven a reinicios y a "docker compose down" (sin -v)
+      # Los scripts de la imagen solo se ejecutan la primera vez, con el volumen vacío.
       - trebol_pgdata:/var/lib/postgresql/data
-      # Scripts del modelo: se ejecutan solo la primera vez, con el volumen vacío
-      - "../04 - BASE DE DATOS/scripts:/docker-entrypoint-initdb.d:ro"
     healthcheck:
       # -h 127.0.0.1: comprueba el puerto TCP, que solo se abre cuando han terminado los scripts iniciales
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
