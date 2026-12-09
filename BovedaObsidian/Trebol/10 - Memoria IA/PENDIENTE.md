@@ -18,7 +18,8 @@
 - [ ] `docker compose up -d --build` en un PC con Docker Desktop: contenedores sanos, `/health` OK y datos persistentes tras `docker compose restart` (SCRUM-14). Hasta entonces SCRUM-14 sigue En curso.
 - [ ] Ejecutar la colección de Postman en la aplicación Postman (Runner).
 - [ ] Arrancar con el perfil `prod`.
-- [ ] Subir la rama `sprint-1`: desde este PC `git push` falla porque la credencial guardada (Teete7) no tiene acceso al repo privado de Tete6307.
+- [x] Rama `sprint-1` subida (09/12/2026). El remoto usa `https://Tete6307@github.com/...` para que Git use la cuenta Tete6307.
+- [ ] Abrir el Pull Request `sprint-1` → `main` (sin fusionar): https://github.com/Tete6307/Trebol/pull/new/sprint-1
 
 ## Decisiones de modelo provisionales
 - [ ] Lista definitiva de estados de pedido (ahora PENDIENTE, EN_PREPARACION, ENVIADO, ENTREGADO, CANCELADO).
