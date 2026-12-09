@@ -19,7 +19,7 @@
 - [ ] Ejecutar la colección de Postman en la aplicación Postman (Runner).
 - [ ] Arrancar con el perfil `prod`.
 - [x] Rama `sprint-1` subida (09/12/2026). El remoto usa `https://Tete6307@github.com/...` para que Git use la cuenta Tete6307.
-- [ ] Abrir el Pull Request `sprint-1` → `main` (sin fusionar): https://github.com/Tete6307/Trebol/pull/new/sprint-1
+- [x] Pull Request `sprint-1` → `main` abierto, sin fusionar: https://github.com/Tete6307/Trebol/pull/1 — pendiente de revisión del profesor.
 
 ## Decisiones de modelo provisionales
 - [ ] Lista definitiva de estados de pedido (ahora PENDIENTE, EN_PREPARACION, ENVIADO, ENTREGADO, CANCELADO).

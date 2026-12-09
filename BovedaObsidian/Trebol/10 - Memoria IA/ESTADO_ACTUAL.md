@@ -2,7 +2,7 @@
 
 > Revisado: 2026-12-09. ✅ implementado · 🧪 probado · 🔧 en desarrollo · ⏳ pendiente · 📐 solo diseño.
 
-Sprint 1 ("Cimientos", Jira, 12/11–09/12/2026) desarrollado en la rama `sprint-1` (sin fusionar con `main`). Hay backend; el frontend sigue vacío. Detalle: `01 - DOCUMENTACION/MANUAL_PROFESOR.md`.
+Sprint 1 ("Cimientos", Jira, 12/11–09/12/2026) desarrollado en la rama `sprint-1`, en revisión en el [PR #1](https://github.com/Tete6307/Trebol/pull/1) (sin fusionar con `main`). Hay backend; el frontend sigue vacío. Detalle: `01 - DOCUMENTACION/MANUAL_PROFESOR.md`.
 
 | Elemento | Estado |
 |---|---|
