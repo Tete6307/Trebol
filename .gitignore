@@ -4,8 +4,7 @@
 **/.trash/
 
 # Secretos y entorno
-.env
-*.env
+
 *.pem
 *.key
 
